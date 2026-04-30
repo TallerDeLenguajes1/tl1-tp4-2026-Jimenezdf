@@ -24,7 +24,9 @@ Nodo * crearListaVacia();
 Nodo * crearNodo(Tarea T);
 void insertarTarea(Nodo ** Lista, Nodo * Nodo);
 void mostrarTareas(Nodo * ListaPendientes);
-Nodo * buscarTarea (Nodo ** Lista, int idBuscado);
+Nodo * transferirTarea (Nodo ** Lista, int idElegido);
+void buscarPorId(Nodo * Lista, int idBuscado);
+void buscarPorPalabra(Nodo * Lista, char * palabra);
 
 
 int main(){
@@ -34,7 +36,10 @@ int idActual = 1000;
 char buff[100];
 int dur;
 int respuesta;
+int idElegido;
 int idBuscado;
+char palabra[50];
+int opcion;
 
 Nodo * ListaPendientes = crearListaVacia();
 Nodo * ListaRealizadas = crearListaVacia();
@@ -66,15 +71,28 @@ mostrarTareas(ListaPendientes);
 
 printf("Ingrese el ID de la tarea elegida:\n");
 scanf("%i", &idBuscado);
+limpiarBuffer();
 
-Nodo * tareaTransferida = buscarTarea(&ListaPendientes,idBuscado);
+Nodo * tareaTransferida = transferirTarea(&ListaPendientes,idElegido);
 insertarTarea(&ListaRealizadas, tareaTransferida);
-printf("Se registro como finalizada la tarea con ID: %i\n", idBuscado);
+printf("Se registro como finalizada la tarea con ID: %i\n", idElegido);
 
 printf("\n====Tareas pendientes====\n");
 mostrarTareas(ListaPendientes);
 printf("====Tareas realizadas====\n");
 mostrarTareas(ListaRealizadas);
+
+printf("\n---Buscar tarea por ID o Palabra---\n");
+printf("Ingrese 1 para buscar por id\n");
+printf("Ingrese 2 para buscar por palabra\n";
+scanf("%i", &opcion);
+limpiarBuffer();
+
+if(opcion == 1){
+    printf("ingrese el id a buscar: \n");
+    scanf("%i", &idBuscado);
+    limpiarBuffer();
+}
 
   return 0;  
 }
@@ -115,11 +133,11 @@ void mostrarTareas(Nodo * ListaPendientes){
         cont++;
     }
 }
-Nodo * buscarTarea(Nodo ** Lista, int idBuscado)
+Nodo * transferirTarea(Nodo ** Lista, int idElegido)
     {
         Nodo * nodoAux = *Lista;
         Nodo * nodoAnt = NULL;
-        while(nodoAux != NULL && nodoAux->T.TareaID != idBuscado){
+        while(nodoAux != NULL && nodoAux->T.TareaID != idElegido){
             nodoAnt = nodoAux;
             nodoAux = nodoAux->Siguiente;
         }
@@ -138,3 +156,19 @@ Nodo * buscarTarea(Nodo ** Lista, int idBuscado)
         }
         return nodoAux;
     }
+void buscarPorPalabra(Nodo * Lista, char * palabra)
+{
+    Nodo * aux =  Lista;
+    while(aux && strstr(aux->T.Descripcion, palabra) != NULL){
+        aux = aux->Siguiente;
+    }
+    return aux;
+
+}
+void buscarPorId(Nodo * Lista, int idBuscado){
+    Nodo * aux = Lista;
+    while(aux && aux != idBuscado){
+        aux = aux->Siguiente;
+    }
+    return aux;
+}
