@@ -63,11 +63,18 @@ do
 
 printf("\n--Elija una tarea para marcarla como realizada--\n");
 mostrarTareas(ListaPendientes);
+
 printf("Ingrese el ID de la tarea elegida:\n");
 scanf("%i", &idBuscado);
+
 Nodo * tareaTransferida = buscarTarea(&ListaPendientes,idBuscado);
+insertarTarea(&ListaRealizadas, tareaTransferida);
 printf("Se registro como finalizada la tarea con ID: %i\n", idBuscado);
 
+printf("\n====Tareas pendientes====\n");
+mostrarTareas(ListaPendientes);
+printf("====Tareas realizadas====\n");
+mostrarTareas(ListaRealizadas);
 
   return 0;  
 }
