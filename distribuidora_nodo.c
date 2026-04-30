@@ -117,7 +117,6 @@ Nodo * buscarTarea(Nodo ** Lista, int idBuscado)
             nodoAux = nodoAux->Siguiente;
         }
 
-
         if(nodoAux != NULL)
         {
             if(nodoAux == *Lista){
